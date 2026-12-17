@@ -1,0 +1,39 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Data files
+*.csv
+*.parquet
+*.zip
+*.7z
+
+# Model outputs
+*.h5
+*.keras
+*.pkl
+*.joblib
+
+# Secrets
+.env
+.env.*
+!.env.example
