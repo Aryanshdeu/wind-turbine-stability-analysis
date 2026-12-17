@@ -19,7 +19,13 @@ The dataset used in this study contains:
 
 The dataset's original source and acquisition provenance have not yet been independently verified. Therefore, its classification as measured SCADA data should not be assumed.
 
-The raw dataset is not included in this repository because of its size and unresolved redistribution permissions.
+### Dataset Download
+
+The processed dataset used in this project is available here:
+
+[Download the Wind Turbine Stability Dataset](grid_forming_wind_turbine_stability_dataset.csv)
+
+**Note:** This is a reduced-size version of the original dataset prepared for repository accessibility.
 
 ## Research Objectives
 
