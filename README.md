@@ -68,6 +68,17 @@ The Stable class achieved a precision of 0.533 and recall of 0.896 in the report
 
 These results are preliminary and require further validation.
 
+## Visual Results
+
+### Stability Class Distribution
+
+![Stability Class Distribution](figures/stability_class_distribution.png)
+
+### Stable Class: Precision vs Recall
+
+![Stable Class Precision and Recall](figures/stable_class_precision_recall.png)
+
+
 ## Important Methodological Considerations
 
 ### Target Construction
