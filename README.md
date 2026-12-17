@@ -88,13 +88,16 @@ The strong dependence of the regression model on engineered stability indices al
 ## Repository Structure
 
 ```text
+
+## Repository Structure
+
 wind-turbine-stability-analysis/
 │
 ├── wind_turbine_stability_reviewed.ipynb
 ├── README.md
-│
-└── reports/
-    └── Wind_Turbine_Stability_Report_FA.pdf
+├── requirements.txt
+└── .gitignore
+
 ```
 
 ## Tools and Technologies
