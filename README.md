@@ -1,55 +1,52 @@
-# wind-turbine-stability-analysis
-# Machine Learning-Based Stability Analysis of Grid-Forming Wind Turbines
+# Wind Turbine Stability Analysis Using Machine Learning
 
 ## Project Overview
 
-This project investigates the application of machine learning techniques to the stability assessment of grid-forming wind turbines.
+This project investigates the application of machine learning techniques to wind turbine stability assessment using a structured dataset containing operational and stability-related variables.
 
-The main objective is to develop data-driven models capable of estimating stability scores and classifying turbine operating conditions based on electrical, mechanical, converter, and grid-related features.
+The main objective is to explore relationships between input variables and stability indicators, develop predictive models, and evaluate their performance using appropriate regression and classification metrics.
 
-The project includes data quality assessment, exploratory data analysis, preprocessing, neural network modeling, performance evaluation, and feature importance analysis.
+The project also examines methodological challenges such as class imbalance, target construction, feature dependency, and potential information leakage.
+
+## Dataset Description
+
+The dataset used in this study contains:
+
+- 100,000 observations
+- 49 columns
+- No missing values reported in the initial dataset inspection
+- No duplicate records reported in the initial dataset inspection
+
+The dataset's original source and acquisition provenance have not yet been independently verified. Therefore, its classification as measured SCADA data should not be assumed.
+
+The raw dataset is not included in this repository because of its size and unresolved redistribution permissions.
 
 ## Research Objectives
 
-- Analyze the characteristics and distribution of wind turbine stability data.
-- Develop a neural network regression model to estimate the stability score.
-- Develop a classification model to identify stability conditions.
-- Evaluate model performance using appropriate statistical metrics.
-- Investigate the contribution of input features using permutation importance.
-- Examine potential dependencies between engineered stability indices and the target variable.
-
-## Dataset
-
-The dataset contains 100,000 samples and 49 columns, including numerical and categorical variables associated with wind turbine operation and grid stability.
-
-The dataset includes features related to:
-
-- Wind and mechanical operating conditions
-- Electrical system parameters
-- Grid and converter characteristics
-- Fault-related indicators
-- Stability indices and target labels
-
-**Data availability and provenance:** The dataset is not included in this repository. Its original source and permission for redistribution have not yet been independently verified.
+1. Investigate the statistical characteristics of the available variables.
+2. Examine relationships between input features and stability indicators.
+3. Develop machine learning models for stability-score prediction.
+4. Evaluate stability-class prediction performance.
+5. Investigate the influence of feature selection and engineered variables on predictive performance.
+6. Identify methodological limitations and potential sources of bias.
 
 ## Methodology
 
-The analysis follows these main stages:
+The analytical workflow includes:
 
-1. Data inspection and quality assessment
-2. Exploratory data analysis
-3. Feature and target selection
-4. Numerical feature scaling
-5. Categorical feature encoding
-6. Neural network regression
-7. Neural network classification
-8. Model evaluation and interpretation
+- Data inspection and preprocessing
+- Exploratory Data Analysis (EDA)
+- Feature analysis and selection
+- Regression modeling
+- Classification modeling
+- Model evaluation
+- Feature-dependency investigation
 
-The reviewed Jupyter Notebook contains the main analysis workflow.
+A TensorFlow/Keras-based Multilayer Perceptron (MLP) is included in the original Jupyter Notebook.
 
-## Preliminary Model Results
+## Preliminary Results
 
-An independent Scikit-learn MLP implementation was evaluated using a stratified development/test split.
+The following results were obtained from an independent scikit-learn MLP reimplementation and should not be interpreted as verified execution outputs of the uploaded TensorFlow/Keras Notebook.
 
 ### Regression
 
@@ -67,61 +64,75 @@ An independent Scikit-learn MLP implementation was evaluated using a stratified 
 | Macro-F1 | 0.784 |
 | Macro-F2 | 0.816 |
 
-The classification model achieved a recall of approximately 89.6% for the Stable class, with a precision of approximately 53.3%.
+The Stable class achieved a precision of 0.533 and recall of 0.896 in the reported evaluation.
 
-These results should be interpreted in the context of class imbalance and the limitations of the available dataset.
+These results are preliminary and require further validation.
 
-## Important Methodological Note
+## Important Methodological Considerations
 
-The reported benchmark metrics were obtained through an independent Scikit-learn MLP reimplementation. They should not be interpreted as direct execution results from the original TensorFlow/Keras notebook.
+### Target Construction
 
-The strong dependence of the regression model on engineered stability indices also requires further investigation to determine whether these features introduce target-related information or proxy effects.
+The stability classes are derived from threshold-based categorization of the Stability_Score variable.
 
-## Limitations
+The observed class distribution is:
 
-- The physical provenance of the dataset has not been independently verified.
-- Timestamp and turbine-level identifiers are not available.
-- Stability classes are associated with threshold-based stability scores.
-- The relationship between engineered stability indices and the target score requires further validation.
-- The models are research prototypes and are not intended for direct use in real-time turbine protection or control systems.
+- Marginally Stable: 52.231%
+- Unstable: 39.714%
+- Stable: 8.055%
+
+Consequently, classification performance must be interpreted in the context of class imbalance and target construction.
+
+### Potential Feature Dependency
+
+An additional investigation found that removing three engineered stability indices substantially reduced regression performance, with R² decreasing to 0.072.
+
+This indicates a strong dependency between those features and the prediction target. Further investigation of their mathematical definitions is necessary before drawing conclusions about information leakage.
+
+### Redundant Variables
+
+Risk_Level was identified as perfectly redundant with Stability_Class and was excluded from the modeling process.
 
 ## Repository Structure
 
 ```text
-
-## Repository Structure
-
 wind-turbine-stability-analysis/
 │
 ├── wind_turbine_stability_reviewed.ipynb
 ├── README.md
 ├── requirements.txt
 └── .gitignore
-
 ```
 
-## Tools and Technologies
+## Technologies
 
 - Python
-- Jupyter Notebook
-- Pandas
 - NumPy
-- Scikit-learn
-- TensorFlow / Keras
+- Pandas
 - Matplotlib
 - Seaborn
+- Scikit-learn
+- TensorFlow / Keras
+- Jupyter Notebook
 
-## Research Scope
+## Limitations
 
-This repository is part of an ongoing research project on data-driven stability assessment of grid-forming wind turbines.
+- Dataset provenance and acquisition details have not been independently verified.
+- The dataset does not currently provide sufficient metadata to establish turbine identity, sampling intervals, or measurement origin.
+- The original TensorFlow/Keras Notebook has not yet been independently validated through a complete execution.
+- Reported model metrics originate from an independent scikit-learn implementation.
+- Further investigation is required to rule out target-related feature dependency.
+- The models are research prototypes and are not validated for real-time turbine protection, control, or safety-critical decisions.
 
-Further work will focus on model validation, feature dependency analysis, explainable AI (XAI), and the physical interpretation of stability-related variables.
+## Reproducibility
+
+The Jupyter Notebook and dependency list are provided in this repository.
+
+The raw dataset is not distributed with the project. Reproduction therefore requires authorized access to the original dataset and appropriate configuration of the data-loading paths.
 
 ## Disclaimer
 
-This repository is intended for academic and research purposes. The reported performance metrics do not establish physical validity, generalization to unseen turbines, or suitability for safety-critical applications.
+This project is intended for academic and research purposes. Its results should not be interpreted as evidence of causal relationships or as a validated industrial wind turbine monitoring or protection system.
 
 ## License
 
-No open-source license has been assigned yet. All rights and redistribution permissions remain subject to verification.
-
+No license has been assigned to this repository at this stage.
